@@ -371,8 +371,7 @@ const Portfolio = () => {
             ))}
             <a
               href="/CV/CV_2026_ILYAS-Alibenyahia_EG.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
+              download="CV_2026_ILYAS-Alibenyahia_EG.pdf"
               className="btn-primary"
               style={{ marginLeft: 12, padding: '8px 18px', fontSize: '0.7rem' }}
             >
@@ -472,6 +471,13 @@ const Portfolio = () => {
                 <button className="btn-primary" onClick={() => scrollTo('contact')}>✉ Get in Touch</button>
                 <button className="btn-secondary" onClick={() => scrollTo('projects')}>View Projects →</button>
                 <a href="https://github.com/ilyas-ali-benyahia" target="_blank" rel="noopener noreferrer" className="btn-secondary">⌥ GitHub</a>
+                <a
+                  href="/CV/CV_2026_ILYAS-Alibenyahia_EG.pdf"
+                  download="CV_2026_ILYAS-Alibenyahia_EG.pdf"
+                  className="btn-secondary"
+                >
+                  ↓ Download CV
+                </a>
               </motion.div>
 
               {/* Stats row */}
