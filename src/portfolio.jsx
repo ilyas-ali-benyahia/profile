@@ -30,16 +30,18 @@ const Portfolio = () => {
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     setActiveSection(id);
-  
+
   };
 
   const skills = {
-    'Programming Languages': { items: ['Python', 'JavaScript', 'TypeScript', 'C++'], color: '#00d4ff', icon: '⌨️' },
-    'Frameworks & Libraries': { items: ['React', 'Next.js', 'Django', 'Flask', 'Node.js', 'Express.js', 'REST APIs'], color: '#a855f7', icon: '🧩' },
-    'UI & Styling': { items: ['Chakra UI', 'Tailwind CSS', 'Framer Motion'], color: '#22c55e', icon: '🎨' },
-    'AI & Machine Learning': { items: ['LangChain', 'RAG', 'LLMs', 'AI Agents', 'Scikit-learn', 'Model Fine-Tuning', 'Data Processing'], color: '#f59e0b', icon: '🤖' },
-    'Databases': { items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Supabase'], color: '#ef4444', icon: '🗄️' },
-    'Tools & Methodologies': { items: ['Git', 'Docker', 'SCRUM', 'Agile'], color: '#06b6d4', icon: '🛠️' },
+    'Programming Languages': { items: ['Python', 'JavaScript', 'TypeScript'], color: '#00d4ff', icon: '⌨️' },
+    'Frameworks & Libraries': { items: ['React', 'Next.js', 'Django', 'Flask', 'Node.js', 'Express.js', 'LangChain (Agents, Chains, RAG)'], color: '#a855f7', icon: '🧩' },
+    'Frontend Technologies': { items: ['Chakra UI', 'Tailwind CSS', 'MUI'], color: '#22c55e', icon: '🎨' },
+    'AI & Machine Learning': { items: ['LLMs', 'AI Application Development', 'Prompt Engineering'], color: '#f59e0b', icon: '🤖' },
+    'Databases': { items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Supabase', 'Redis'], color: '#ef4444', icon: '🗄️' },
+    'API & Real-Time': { items: ['REST APIs', 'GraphQL', 'WebSocket', 'Socket.IO'], color: '#ec4899', icon: '🔌' },
+    'Tools & Technologies': { items: ['Git', 'Docker', 'Postman'], color: '#06b6d4', icon: '🛠️' },
+    'Project Management': { items: ['Agile', 'Scrum'], color: '#84cc16', icon: '📌' },
   };
 
   const projects = [
@@ -52,12 +54,44 @@ const Portfolio = () => {
       emoji: '🎓'
     },
     {
+      title: 'NeTIntelligence Platform',
+      description: 'An AI-powered edge network diagnostic, security, and optimization system for monitoring and improving network performance. Developed for the Huawei international competition.',
+      tech: ['AI', 'Edge Computing', 'Network Security', 'Python'],
+      category: 'AI / Networking',
+      highlight: false,
+      emoji: '📡'
+    },
+    {
       title: 'HealX-Center-DZ',
       description: 'An intelligent recovery support application for individuals overcoming substance addiction. Features an AI agent that tracks the user\'s psychological state and provides personalized guidance, motivation, and recovery milestones.',
       tech: ['Next.js', 'AI Agent', 'LLM', 'REST API'],
       category: 'AI / Healthcare',
       highlight: false,
       emoji: '🏥'
+    },
+    {
+      title: 'SADIM Platform',
+      description: 'A gamified learning platform for children designed to teach coding, history, mathematics, and Islamic studies through interactive games. Built during the Mostaganem 2026 hackathon.',
+      tech: ['React', 'Node.js', 'Gamification', 'MongoDB'],
+      category: 'EdTech / Hackathon',
+      highlight: false,
+      emoji: '🎮'
+    },
+    {
+      title: 'Real-Time Chat Application',
+      description: 'A full-stack instant messaging application with real-time communication, JWT authentication, and secure password handling.',
+      tech: ['Socket.IO', 'React', 'Node.js', 'Express', 'MongoDB', 'JWT', 'bcrypt'],
+      category: 'Full Stack / Real-Time',
+      highlight: false,
+      emoji: '💬'
+    },
+    {
+      title: 'PERTMaster Web App',
+      description: 'A project management tool using the PERT method for task scheduling and tracking, built as a Master 1 team project.',
+      tech: ['React', 'Node.js', 'Project Management', 'REST API'],
+      category: 'Full Stack / PM Tool',
+      highlight: false,
+      emoji: '🗂️'
     },
     {
       title: 'Marché Public Management Platform',
@@ -81,7 +115,7 @@ const Portfolio = () => {
       tech: ['Python', 'LangChain', 'RAG', 'Streamlit'],
       category: 'AI / NLP',
       highlight: false,
-      emoji: '💬'
+      emoji: '🤖'
     },
     {
       title: 'Gift – Smart Gifting Platform',
@@ -109,7 +143,7 @@ const Portfolio = () => {
     },
     {
       title: 'Concrete Strength Prediction Model',
-      description: 'Developed a machine learning model to predict concrete compressive strength using non-destructive testing methods. Implemented and compared multiple regression techniques including Random Forest and Linear Regression. Built a scikit-learn preprocessing pipeline to handle categorical features, performed 200-iteration model evaluation with R², RMSE, and error analysis, and generated visualizations comparing actual vs. predicted values with error bands. Tracked prediction accuracy within a 10% error tolerance threshold and produced comprehensive reports.',
+      description: 'Developed a machine learning model to predict concrete compressive strength using non-destructive testing methods. Implemented and compared multiple regression techniques including Random Forest and Linear Regression. Built a scikit-learn preprocessing pipeline to handle categorical features, performed 200-iteration model evaluation with R², RMSE, and error analysis, and generated visualizations comparing actual vs. predicted values with error bands.',
       tech: ['Python', 'Scikit-learn', 'Random Forest', 'Linear Regression', 'Data Visualization', 'Pandas', 'NumPy'],
       category: 'Machine Learning',
       highlight: false,
@@ -119,22 +153,31 @@ const Portfolio = () => {
 
   const publications = [
     {
-      type: 'Conference Paper',
-      title: 'STUDYVIA: A Comparative Study of AI-Powered Multilingual Learning with Enhanced Arabic Support',
-      venue: 'International Conference on Applied Artificial Intelligence and Emerging Technologies',
-      year: '2025',
+      type: 'Journal Article',
+      title: 'Improving the Reliability of Nondestructive Concrete Strength Assessment in New Structures Using Machine Learning Techniques',
+      venue: 'Asian Journal of Civil Engineering — doi.org/10.1007/s42107-026-01701-y',
+      year: '2026',
       status: 'Published',
-      authors: null,
-      description: 'Presented a comparative analysis of AI-powered multilingual learning platforms with a focus on enhanced Arabic language support. Explores the integration of LLMs, RAG pipelines, and intelligent agents in educational contexts.'
+      authors: 'Khoudja Ali-Benyahia, Mohamed Ghrici, Said Kenai, Ilyas Ali-Benyahia',
+      description: 'Research on optimizing machine learning predictive models for non-destructive in-situ concrete strength assessment, improving accuracy and reliability of structural evaluation in new constructions.'
     },
     {
-      type: 'Journal Article',
-      title: 'Optimization of Predictive Models for the Nondestructive Assessment of In-Situ Concrete Strength in New Structures Using Artificial Intelligence Techniques',
-      venue: 'Under Review',
+      type: 'Conference Paper',
+      title: 'AI-Powered Multilingual Interactive Learning Platform (Poster)',
+      venue: '1st International Conference on Artificial Intelligence, Smart Technologies and Communications (AISTC 2025)',
       year: '2025',
-      status: 'Under Review',
-      authors: 'Khoudja Ali-Benyahia, Mohamed Ghrici, Said Kenai, Ilyas Ali-Benyahia, Faiza Neggaz',
-      description: 'Research on optimizing machine learning predictive models for non-destructive in-situ concrete strength assessment. Applies artificial intelligence techniques to improve accuracy and reliability of structural evaluation in new constructions.'
+      status: 'Published',
+      authors: 'Ilyas Ali-Benyahia, Ayyoub Allali, Nassima Bousahba',
+      description: 'Poster presentation on an AI-powered multilingual platform that turns multimedia educational content into interactive, personalized learning tools.'
+    },
+    {
+      type: 'Conference Paper',
+      title: 'STUDYVIA: A Comparative Study of AI-Powered Multilingual Learning with Enhanced Arabic Support',
+      venue: '1st International Conference on Applied Artificial Intelligence and Emerging Technologies (AAIET 2025)',
+      year: '2025',
+      status: 'Published',
+      authors: 'Ilyas Ali-Benyahia, Nassima Bousahba, Alaeddine Merah, Mahamed Abdelmadjid Allali',
+      description: 'A comparative analysis of AI-powered multilingual learning platforms with a focus on enhanced Arabic language support, exploring LLMs, RAG pipelines, and intelligent agents in educational contexts.'
     }
   ];
 
@@ -150,9 +193,9 @@ const Portfolio = () => {
     <div style={{ fontFamily: "'Syne', sans-serif", background: '#080c14', color: '#e8eaf0', minHeight: '100vh', overflowX: 'hidden' }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap');
-        
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        
+
         html { scroll-behavior: smooth; }
 
         ::-webkit-scrollbar { width: 4px; }
@@ -327,7 +370,7 @@ const Portfolio = () => {
               </button>
             ))}
             <a
-              href="/CV/CV-2025-Alibenyahia-Ilyas.pdf"
+              href="/CV/CV_2026_ILYAS-Alibenyahia_EG.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"
@@ -347,7 +390,7 @@ const Portfolio = () => {
         <div style={{ maxWidth: 1200, margin: '0 auto', width: '100%', paddingTop: 80 }}>
           {/* Two-column layout: text left, photo right */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 48, flexWrap: 'wrap' }}>
-            
+
             {/* LEFT: Text content */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -397,7 +440,7 @@ const Portfolio = () => {
                 transition={{ delay: 0.5, duration: 0.6 }}
                 style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}
               >
-                {['Software Engineer', 'AI Developer', 'Full Stack Developer'].map((role, i) => (
+                {['Software Developer', 'AI Developer', 'Assistant Lecturer'].map((role, i) => (
                   <span key={role} style={{
                     fontFamily: 'DM Mono', fontSize: '0.72rem', padding: '6px 14px', borderRadius: 100,
                     background: i === 0 ? 'rgba(0,212,255,0.12)' : 'rgba(255,255,255,0.05)',
@@ -416,8 +459,8 @@ const Portfolio = () => {
                 style={{ fontSize: '0.95rem', color: '#6b7280', maxWidth: 520, lineHeight: 1.75, marginBottom: 32 }}
               >
                 Master's graduate in Computer Science specializing in AI-powered web applications and intelligent agent systems.
-                Experienced in end-to-end development with MERN Stack, Django, LangChain, and RAG architectures.
-                Published researcher at an international AI conference.
+                Software Developer at the University of Chlef's R&D office and Temporary Assistant Lecturer in the Computer Science department.
+                Published researcher across one journal article and two international AI conferences.
               </motion.p>
 
               <motion.div
@@ -439,10 +482,10 @@ const Portfolio = () => {
                 style={{ display: 'flex', gap: 40, paddingTop: 32, borderTop: '1px solid rgba(255,255,255,0.07)', flexWrap: 'wrap' }}
               >
                 {[
-                  { value: '9+', label: 'Projects Built' },
+                  { value: '12+', label: 'Projects Built' },
                   { value: '2', label: 'Degrees Earned' },
-                  { value: '1st', label: 'AI Competition' },
-                  { value: '1', label: 'Conference Paper' }
+                  { value: '3', label: 'Competition Wins' },
+                  { value: '3', label: 'Publications' }
                 ].map(stat => (
                   <div key={stat.label}>
                     <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#00d4ff', lineHeight: 1 }}>{stat.value}</div>
@@ -545,7 +588,7 @@ const Portfolio = () => {
                 <div>
                   <div style={{ fontFamily: 'DM Mono', fontSize: '0.6rem', color: '#6b7280', textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: 8 }}>Languages</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                    {[{ lang: 'Arabic', level: 'Native' }, { lang: 'French', level: 'Intermediate' }, { lang: 'English', level: 'Advanced' }].map(l => (
+                    {[{ lang: 'Arabic', level: 'Native' }, { lang: 'English', level: 'Upper-Intermediate' }, { lang: 'French', level: 'Intermediate' }].map(l => (
                       <span key={l.lang} style={{ fontFamily: 'DM Mono', fontSize: '0.65rem', padding: '4px 10px', borderRadius: 100, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#9ca3af' }}>
                         {l.lang} · {l.level}
                       </span>
@@ -579,6 +622,13 @@ const Portfolio = () => {
                     year: "2023",
                     thesis: "Project: License Plate Detection and Recognition System",
                     color: '#a855f7'
+                  },
+                  {
+                    degree: "Baccalaureate, Science Stream",
+                    school: "Sidi Bouabida High School, El Attaf, Ain Defla",
+                    year: "2020",
+                    thesis: "",
+                    color: '#22c55e'
                   }
                 ].map(edu => (
                   <div key={edu.degree} style={{ paddingLeft: 16, borderLeft: `2px solid ${edu.color}` }}>
@@ -587,7 +637,7 @@ const Portfolio = () => {
                       <span style={{ fontFamily: 'DM Mono', fontSize: '0.7rem', color: edu.color, flexShrink: 0, marginLeft: 12 }}>{edu.year}</span>
                     </div>
                     <div style={{ fontFamily: 'DM Mono', fontSize: '0.75rem', color: '#6b7280', marginBottom: 6 }}>{edu.school}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#9ca3af', fontStyle: 'italic' }}>{edu.thesis}</div>
+                    {edu.thesis && <div style={{ fontSize: '0.8rem', color: '#9ca3af', fontStyle: 'italic' }}>{edu.thesis}</div>}
                   </div>
                 ))}
               </div>
@@ -718,20 +768,40 @@ const Portfolio = () => {
               viewport={{ once: true }}
             >
               <div style={{ fontFamily: 'DM Mono', fontSize: '0.65rem', letterSpacing: '0.2em', color: '#00d4ff', textTransform: 'uppercase', marginBottom: 24 }}>Work Experience</div>
-              <div className="card" style={{ padding: 24 }}>
-                <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-                  <div className="timeline-dot" />
-                  <div>
-                    <h4 style={{ fontWeight: 600, color: '#f0f4ff', marginBottom: 4 }}>Teaching Assistant</h4>
-                    <div style={{ fontFamily: 'DM Mono', fontSize: '0.7rem', color: '#6b7280', marginBottom: 12 }}>University of Chlef · 2025-2026</div>
-                    <ul style={{ color: '#9ca3af', fontSize: '0.85rem', lineHeight: 1.7, paddingLeft: 16, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                      <li>Assisted students during practical lab sessions</li>
-                      <li>Explained core programming and data structure concepts</li>
-                      <li>Supervised and mentored student projects</li>
-                      <li>Graded exercises and provided detailed feedback</li>
-                    </ul>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+
+                <div className="card" style={{ padding: 24 }}>
+                  <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+                    <div className="timeline-dot" />
+                    <div>
+                      <h4 style={{ fontWeight: 600, color: '#f0f4ff', marginBottom: 4 }}>Software Developer</h4>
+                      <div style={{ fontFamily: 'DM Mono', fontSize: '0.7rem', color: '#6b7280', marginBottom: 12 }}>Consulting, Research and Development Office (SPA), University of Chlef · 2026 - Present</div>
+                      <ul style={{ color: '#9ca3af', fontSize: '0.85rem', lineHeight: 1.7, paddingLeft: 16, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                        <li>Develop and maintain full-stack web applications</li>
+                        <li>Design and implement backend and frontend solutions</li>
+                        <li>Collaborate with multidisciplinary teams to deliver software solutions</li>
+                        <li>Participate in software testing, deployment, and maintenance</li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
+
+                <div className="card" style={{ padding: 24 }}>
+                  <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
+                    <div className="timeline-dot" style={{ background: '#a855f7', boxShadow: '0 0 12px rgba(168,85,247,0.6)' }} />
+                    <div>
+                      <h4 style={{ fontWeight: 600, color: '#f0f4ff', marginBottom: 4 }}>Temporary Assistant Lecturer</h4>
+                      <div style={{ fontFamily: 'DM Mono', fontSize: '0.7rem', color: '#6b7280', marginBottom: 12 }}>Department of Computer Science, University of Chlef · September 2025 - Present</div>
+                      <ul style={{ color: '#9ca3af', fontSize: '0.85rem', lineHeight: 1.7, paddingLeft: 16, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                        <li>Taught Numerical Methods (Semester 1)</li>
+                        <li>Taught Database Systems and Web Application Development (Semester 2)</li>
+                        <li>Prepared lectures, laboratory sessions, assignments, and examinations</li>
+                        <li>Supervised undergraduate (Licence 2) students in practical programming and database projects</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
               </div>
             </motion.div>
 
@@ -745,20 +815,21 @@ const Portfolio = () => {
               <div style={{ fontFamily: 'DM Mono', fontSize: '0.65rem', letterSpacing: '0.2em', color: '#a855f7', textTransform: 'uppercase', marginBottom: 24 }}>Awards & Recognition</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {[
-                  { emoji: '🥇', title: '1st Place — AI Competition', desc: 'University of Constantine', color: '#f59e0b' },
-                  { emoji: '🥉', title: '3rd Place — Tech Hackathon', desc: 'Organized by Mobilis', color: '#6b7280' },
-                 { 
-  emoji: '📜', 
-  title: 'Technical Workshop Certificates', 
-  desc: 'Participation in multiple advanced technical workshops in Constantine and a certified technical workshop at the University of Chlef', 
-  color: '#a855f7' 
-},
+                  { emoji: '🥇', title: '1st Place — AI Category, AI4Science 2025', desc: 'Constantine, Algeria', color: '#f59e0b' },
+                  { emoji: '🥈', title: '2nd Place — Hackathon 2026', desc: 'Mostaganem, Algeria', color: '#9ca3af' },
+                  { emoji: '🥉', title: '3rd Place — Mobilis Hackathon 2025', desc: 'Chlef, Algeria', color: '#b45309' },
+                  {
+                    emoji: '📜',
+                    title: 'Workshops & Certificates',
+                    desc: 'AI4Science 2025 (Prototype & IoT Foundations, AI Applications Competition, AI for Scientific Research) · Summer University 2026, Constantine (AI research tools, prompt engineering, AI ethics, AI copilots)',
+                    color: '#a855f7'
+                  },
                 ].map(award => (
                   <div key={award.title} className="award-card">
                     <span style={{ fontSize: '1.4rem' }}>{award.emoji}</span>
                     <div>
                       <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#f0f4ff', marginBottom: 2 }}>{award.title}</div>
-                      <div style={{ fontFamily: 'DM Mono', fontSize: '0.65rem', color: '#6b7280' }}>{award.desc}</div>
+                      <div style={{ fontFamily: 'DM Mono', fontSize: '0.65rem', color: '#6b7280', lineHeight: 1.6 }}>{award.desc}</div>
                     </div>
                   </div>
                 ))}
@@ -886,7 +957,7 @@ const Portfolio = () => {
               Let's Build<br />Something <span className="accent">Together</span>
             </h2>
             <p style={{ color: '#6b7280', fontSize: '1rem', lineHeight: 1.7, marginBottom: 60, maxWidth: 500, margin: '0 auto 60px' }}>
-              Open to full-time roles, freelance projects, and interesting collaborations. 
+              Open to full-time roles, freelance projects, and interesting collaborations.
               Don't hesitate to reach out — I respond quickly.
             </p>
 
@@ -941,7 +1012,7 @@ const Portfolio = () => {
         background: 'rgba(0,0,0,0.3)'
       }}>
         <span style={{ fontFamily: 'DM Mono', fontSize: '0.65rem', color: '#374151', letterSpacing: '0.12em' }}>
-          © 2025 ILYAS ALI-BENYAHIA · BUILT WITH REACT & FRAMER MOTION
+          © 2026 ILYAS ALI-BENYAHIA · BUILT WITH REACT & FRAMER MOTION
         </span>
       </footer>
     </div>
